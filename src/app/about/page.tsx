@@ -332,9 +332,7 @@ export default function AboutPage() {
           <p>
             What it gives me is presence. Moments with little room for error clear your
             mind. It is also friendship: belayers, photographers, partners, the whole
-            crew, and sharing the stoke with them. In 2023 the loop closed a little when
-            I took my day-one friends from Chicago to the Red River Gorge and taught them
-            to climb outdoors.
+            crew, and sharing the stoke with them.
           </p>
           <p>
             I climb a bit of everything: sport routes I will work on for a season, long

@@ -13,22 +13,22 @@ export const metadata: Metadata = {
     template: "%s | TillyNet",
   },
   description:
-    "CCNP Network Engineer specializing in SD-Access, network automation, and enterprise infrastructure. Technical blog by Michael Tillman.",
+    "Michael Tillman is a consulting network engineer specializing in Cisco enterprise infrastructure, network automation and AI. Designs, case studies and lab work.",
   metadataBase: new URL("https://blog.tillynet.com"),
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://blog.tillynet.com",
     siteName: "TillyNet",
-    title: "TillyNet - Michael Tillman | CCNP Network Engineer",
+    title: "TillyNet - Michael Tillman | Consulting Network Engineer",
     description:
-      "CCNP Network Engineer specializing in SD-Access, network automation, and enterprise infrastructure. Technical blog by Michael Tillman.",
+      "Michael Tillman is a consulting network engineer specializing in Cisco enterprise infrastructure, network automation and AI. Designs, case studies and lab work.",
   },
   twitter: {
     card: "summary_large_image",
     title: "TillyNet",
     description:
-      "CCNP Network Engineer specializing in SD-Access, network automation, and enterprise infrastructure. Technical blog by Michael Tillman.",
+      "Michael Tillman is a consulting network engineer specializing in Cisco enterprise infrastructure, network automation and AI. Designs, case studies and lab work.",
   },
   alternates: {
     types: {

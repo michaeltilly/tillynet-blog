@@ -62,24 +62,24 @@ export function HeroSection() {
           Michael Tillman
         </h1>
         <p className="mt-4 text-xl text-cyan-600 dark:text-cyan-400 font-medium">
-          CCNP Network Engineer &middot; Network Automation &middot; SD-Access
+          Consulting Network Engineer &middot; Cisco Enterprise Infrastructure &middot; Automation and AI
         </p>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-          Designing, automating, and modernizing mission-critical enterprise networks.
-          Turning complex network challenges into reliable, automated solutions.
+          I design enterprise networks, guide the decisions around them, and prove every
+          change in a lab before it reaches production.
         </p>
         <div className="mt-10 flex items-center justify-center gap-4">
           <Link
-            href="/projects"
+            href="/about"
             className="rounded-lg bg-cyan-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-500/25 hover:bg-cyan-400 transition-all hover:shadow-cyan-400/30"
           >
-            Explore Projects
+            About Me
           </Link>
           <Link
-            href="/blog"
+            href="/projects"
             className="rounded-lg border border-gray-300 dark:border-gray-700 px-6 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:border-cyan-500 dark:hover:border-cyan-500 hover:text-cyan-500 dark:hover:text-cyan-400 transition-all"
           >
-            Read the Blog &rarr;
+            See the Work &rarr;
           </Link>
         </div>
       </div>

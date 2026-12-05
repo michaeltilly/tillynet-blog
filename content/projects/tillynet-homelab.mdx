@@ -32,7 +32,7 @@ Every decision in the build traces back to a short list of rules.
 
 ## Architecture
 
-![TillyNet high-level design: internet, UniFi edge gateway, Layer 2 core switch, four Proxmox hosts grouped by tier, and VLAN segmentation into internal and isolated zones](/images/tillynet-hld.png)
+![TillyNet high-level design: internet, UniFi edge gateway, Layer 2 core switch, a stable-core host, two interchangeable lab hosts and an application host, and VLAN segmentation into internal and isolated zones](/images/tillynet-hld.png)
 
 <Callout type="info">
 Addresses, hostnames and port assignments are intentionally left out of this page and the diagram. The design is the point; the specifics stay private.
@@ -46,9 +46,11 @@ Addresses, hostnames and port assignments are intentionally left out of this pag
 | Core | UniFi USW Pro Max 16 PoE | Layer 2 core, 2.5 GbE with SFP+ uplinks |
 | Wireless | UniFi U7 Pro XG | Wi-Fi 7, four SSIDs mapped one-to-one to VLANs |
 | Stable core | Protectli VP2420 running Proxmox VE | Authoritative DNS and both ingress controllers. Declared full, on purpose |
-| Lab | Minisforum MS-A2 (16 cores, 92 GB) running Proxmox VE | Cisco Modeling Labs, SD-WAN controllers, internal certificate authority |
-| Lab and controllers | Dell R630 (dual Xeon, 128 GB) running Proxmox VE | Second CML instance for large topologies, security controllers, swap workloads |
+| Lab compute A | Minisforum MS-A2 (16 cores, 92 GB) running Proxmox VE | Usually the Cisco controllers and the internal certificate authority |
+| Lab compute B | Dell R630 (dual Xeon, 128 GB) running Proxmox VE | Usually Cisco Modeling Labs and other heavy topologies |
 | Applications | Dell XPS 15 running Proxmox VE | Self-hosted media services and operations dashboards |
+
+The two lab hosts are interchangeable by design. Both carry the same lab VLANs and each has its own CML instance, so CML and the controllers can run on either one. The simulation is normally the hungrier workload, so it usually lives on the R630 with the controllers on the MS-A2, and I swap them when a job needs it. Nothing in the network has to change when a workload moves.
 
 Each hypervisor follows the same pattern: one physical interface dedicated to management on an access port, and a separate trunk for virtual machine traffic. The management VLAN is excluded from every virtual machine trunk.
 
@@ -90,7 +92,7 @@ The rollout was phased deliberately. Household isolation went in first because i
 
 ## Lab work
 
-The lab side of TillyNet runs two Cisco Modeling Labs instances, a Catalyst SD-WAN control plane (Manager, Validator and Controller), Cisco ISE and Firewall Management Center, all attached to the home network through a dedicated transit VLAN so lab devices can reach real controllers and the real internet in a controlled way.
+The lab side of TillyNet runs two Cisco Modeling Labs instances, a Catalyst SD-WAN control plane (Manager, Validator and Controller), Cisco ISE and Firewall Management Center, spread across the two lab hosts according to which needs the compute, and all attached to the home network through a dedicated transit VLAN so lab devices can reach real controllers and the real internet in a controlled way.
 
 ### Rehearsing a WAN migration end to end
 

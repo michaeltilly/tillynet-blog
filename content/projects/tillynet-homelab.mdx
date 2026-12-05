@@ -38,6 +38,12 @@ Every decision in the build traces back to a short list of rules.
 Addresses, hostnames and port assignments are intentionally left out of this page and the diagram. The design is the point; the specifics stay private.
 </Callout>
 
+### Physical and logical topology
+
+The first diagram shows what runs where. This one shows how it is connected: the cabling between the gateway, the core switch and each host, and then the VLANs, zones and service flows that sit on top of that cabling.
+
+![TillyNet physical and logical topology: cabling from the edge gateway through the core switch to four hosts, and the VLANs, firewall zones and service flows layered on top](/images/tillynet-topology.png)
+
 ### Hardware and tiers
 
 | Tier | Platform | Role |

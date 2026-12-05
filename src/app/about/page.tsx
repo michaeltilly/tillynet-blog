@@ -46,34 +46,28 @@ const focusAreas = [
 
 const outcomes = [
   {
-    sector: "Federal",
-    title: "A fabric site rebuilt in a weekend",
-    body: "Brought into a stalled recovery after an SD-Access migration. Identified the underlying faults, rebuilt the fabric site from the ground up in a single weekend, and followed with knowledge transfer for operators and leadership.",
+    title: "A production network rebuilt in a weekend",
+    body: "Brought into a stalled recovery after an SD-Access migration. Found the underlying faults, rebuilt the fabric from the ground up in a single weekend, and followed with knowledge transfer for operators and leadership.",
   },
   {
-    sector: "Federal",
-    title: "A migration designed not to repeat it",
-    body: "Designed the next move: roughly 100 edge nodes to a new Catalyst Center cluster where backup and restore was not an option. Proved an in-place, single-window design in a lab with a rollback path that keeps the underlay up, then briefed the courses of action to command stakeholders, who selected it.",
+    title: "A migration designed so it could not repeat",
+    body: "Designed a large fabric migration to a new Catalyst Center cluster where backup and restore was not an option. Proved an in-place, single-window design in a lab, with a rollback path that keeps the network up, then briefed the options to decision makers, who selected it.",
   },
   {
-    sector: "Regional bank",
-    title: "A stalled SD-WAN evaluation recovered",
-    body: "Stepped into a blocked Catalyst SD-WAN proof of value, traced the failures to routing loops and Layer 2 faults in the existing underlay, not the SD-WAN solution, and brought the data center head-ends and first branches online.",
+    title: "A stalled evaluation recovered",
+    body: "Stepped into a blocked SD-WAN proof of value, traced the failures to the existing underlay and not the new solution, and brought the first sites online.",
   },
   {
-    sector: "Regional bank",
     title: "Hours instead of days to isolate a fault",
-    body: "Designed and deployed ThousandEyes across two data centers and headquarters where monitoring had been device-level only. When a carrier fiber cut left one data center flapping, the failing circuit was pinpointed immediately and the issue was resolved within hours.",
+    body: "Designed and deployed ThousandEyes where visibility had been device-level only. When a carrier circuit began failing, the fault was pinpointed immediately and resolved within hours.",
   },
   {
-    sector: "Regional bank",
-    title: "A routing redesign with no customer impact",
-    body: "Replaced the WAN routing design with a single EIGRP named-mode domain over FlexVPN across two data centers, headquarters, branches and remote sites, migrating one site at a time with route-table parity checks.",
+    title: "A routing redesign with no user impact",
+    body: "Replaced an enterprise WAN routing design across data centers, headquarters and remote sites, migrating one site at a time with route-table parity checks at every step.",
   },
   {
-    sector: "State and education",
-    title: "6,000 devices back under management",
-    body: "Wrote triage, site-assignment and credential automation that returned roughly 6,000 devices to Catalyst Center management across three clusters on a statewide K-12 network, and stood up a greenfield ISE deployment alongside it.",
+    title: "Thousands of devices back under management",
+    body: "Wrote automation that returned thousands of unmanaged devices to Catalyst Center across multiple clusters, and stood up a new ISE deployment alongside it.",
   },
 ];
 
@@ -185,6 +179,11 @@ export default function AboutPage() {
       {/* What I do */}
       <section className="mt-16">
         <h2 className={sectionHeading}>What I work on</h2>
+        <p className="mb-6 text-gray-600 dark:text-gray-400 leading-relaxed">
+          I work across the full Cisco portfolio and am not tied to a single technology.
+          My depth is in enterprise infrastructure, and these are the areas I am most
+          often asked to lead.
+        </p>
         <div className="grid gap-4 sm:grid-cols-2">
           {focusAreas.map((area) => (
             <div key={area.name} className={card}>
@@ -205,10 +204,7 @@ export default function AboutPage() {
         <div className="grid gap-4">
           {outcomes.map((item) => (
             <div key={item.title} className={card}>
-              <span className="text-xs font-medium uppercase tracking-wide text-cyan-600 dark:text-cyan-400">
-                {item.sector}
-              </span>
-              <h3 className="mt-1 font-semibold text-gray-900 dark:text-white">
+              <h3 className="font-semibold text-gray-900 dark:text-white">
                 {item.title}
               </h3>
               <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">

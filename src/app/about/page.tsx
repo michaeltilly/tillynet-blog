@@ -126,13 +126,6 @@ const certifications = [
   { name: "Microsoft Certified: Azure Fundamentals", code: "AZ-900", status: "Achieved" },
 ];
 
-const climbing = [
-  "Sport projecting and redpoints: first 5.12a in 2023, Dragon Slayer (5.12d) in 2025, and Watchtower (5.13-) as the current project",
-  "Multipitch trad and big-wall days, including Freeblast on El Capitan and Time Wave Zero in Mexico",
-  "Bouldering and gym community days",
-  "Climbing photography and filmmaking",
-];
-
 const sectionHeading = "text-2xl font-bold text-gray-900 dark:text-white mb-6";
 const card =
   "rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-5";
@@ -343,21 +336,13 @@ export default function AboutPage() {
             I took my day-one friends from Chicago to the Red River Gorge and taught them
             to climb outdoors.
           </p>
+          <p>
+            I climb a bit of everything: sport routes I will work on for a season, long
+            multipitch and big-wall days, bouldering, and community days at the gym,
+            usually with a camera along. I shoot climbing photography and make films
+            about it too.
+          </p>
         </div>
-
-        <h3 className="mt-8 font-semibold text-gray-900 dark:text-white">
-          What I climb
-        </h3>
-        <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-cyan-500">
-          {climbing.map((item) => (
-            <li
-              key={item}
-              className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
 
         <h3 className="mt-8 font-semibold text-gray-900 dark:text-white">
           What it has taught me

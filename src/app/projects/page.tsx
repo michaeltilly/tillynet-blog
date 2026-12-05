@@ -5,7 +5,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Infrastructure projects: TillyNet home lab, AWS cloud infrastructure, and CCNP certification journey.",
+    "Infrastructure projects: TillyNet home lab, AWS cloud infrastructure, and the CCIE Enterprise Infrastructure journey.",
 };
 
 export default function ProjectsPage() {

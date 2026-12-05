@@ -1,0 +1,66 @@
+---
+title: "CCIE Enterprise Infrastructure Journey"
+status: "In Progress"
+description: "Working toward the CCIE Enterprise Infrastructure: core exam passed, one lab attempt behind me, and preparing to go again. What I am drilling, how consulting work feeds it, and the certifications that led here."
+tags: ["CCIE", "Enterprise Infrastructure", "SD-Access", "SD-WAN", "MPLS", "Network Design", "Automation", "Cisco"]
+startDate: "2025-06-01"
+featured: false
+order: 3
+---
+
+## Where I am
+
+I am working toward the Cisco Certified Internetwork Expert (CCIE) Enterprise Infrastructure certification. It takes two exams: a qualifying core exam and an eight-hour hands-on lab.
+
+| Step | Exam | Status |
+|------|------|--------|
+| Qualifying exam | 350-401 ENCOR | Passed |
+| Lab exam | CCIE Enterprise Infrastructure v1.1 | First attempt taken, preparing for the next |
+
+I have sat the lab once and did not pass. I am going back. I would rather say that plainly than present a tidy story. The first attempt replaced guesswork about the exam with a precise picture of what it demands, which is the most useful study material I have.
+
+## What the lab asks for
+
+The lab is a full working day split into two modules, taken in a fixed order:
+
+- **Design, three hours.** Create, analyze, validate and optimize network designs from requirements and constraints, with no devices to touch.
+- **Deploy, Operate and Optimize, five hours.** Build the network to the design, then run it and improve it.
+
+Automation and programmability run through both modules. The exam covers the whole lifecycle of a dual-stack enterprise network, from planning to optimization.
+
+## What I am drilling
+
+- **Catalyst SD-WAN onboarding and policy.** Controller bring-up, certificate bootstrapping and edge onboarding until it is fast and repeatable.
+- **Catalyst Center and ISE integration for SD-Access.** The end-to-end workflow between the two, not each product on its own.
+- **MPLS Layer 3 VPN.** Deep practice on the service provider side of enterprise transport.
+- **The Design module.** Reading a scenario for what the business needs, then choosing between options and defending the choice under time pressure.
+
+## How the day job feeds it
+
+I do not study for this in isolation. My consulting work is on the same technologies the lab tests: SD-Access fabrics and their migrations, Catalyst SD-WAN, ISE, and enterprise routing redesigns.
+
+The Design module in particular is close to what I do every week. A customer describes a problem with constraints attached, and my job is to lay out the options, explain the trade-offs, and recommend one. The exam compresses that into three hours.
+
+The preparation and the work share one habit: rehearse it first. The same [lab](/projects/tillynet-homelab) I use to prove a customer design before a change window is where I practice for the exam.
+
+## The road so far
+
+Each step built on the one before it.
+
+| Certification | Exam | Status |
+|---------------|------|--------|
+| CCNA | Cisco Certified Network Associate | Achieved |
+| Cisco Certified Specialist: Enterprise Core | 350-401 ENCOR | Achieved |
+| Cisco Certified DevNet Specialist | 300-435 ENAUTO | Achieved |
+| CCNP Enterprise | ENCOR plus ENAUTO | Achieved |
+
+**ENCOR** covered enterprise routing (OSPF, IS-IS, BGP), SD-Access fabric design, infrastructure security including 802.1X, MACsec and TrustSec, and virtualization with VRF, GRE and LISP. It is also the qualifying exam for the CCIE.
+
+**ENAUTO** covered network automation with Python, RESTCONF and NETCONF, controller APIs, and SD-WAN automation.
+
+I built the labs for both in EVE-NG on Cisco IOS-XE images, with configurations documented and kept under version control.
+
+## Official references
+
+- [CCIE Enterprise Infrastructure certification](https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccie-enterprise-infrastructure/index.html), Cisco
+- [CCIE Enterprise lab exam overview](https://learningnetwork.cisco.com/s/article/ccie-enterprise-lab-exam-overview), Cisco Learning Network

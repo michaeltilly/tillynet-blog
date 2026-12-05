@@ -4,6 +4,15 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/projects/ccnp-journey",
+        destination: "/projects/ccie-journey",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

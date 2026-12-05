@@ -64,10 +64,10 @@ const path = [
 ];
 
 const certifications = [
-  { name: "CCIE Enterprise Infrastructure", code: "Core exam passed, lab in progress", status: "In progress" },
-  { name: "CCNP Enterprise", code: "Cisco Certified Network Professional", status: "Achieved", href: "/projects/ccnp-journey" },
-  { name: "Cisco Certified Specialist: Enterprise Core", code: "350-401 ENCOR", status: "Achieved", href: "/projects/ccnp-journey" },
-  { name: "Cisco Certified DevNet Specialist", code: "300-435 ENAUTO, Enterprise Automation and Programmability", status: "Achieved", href: "/projects/ccnp-journey" },
+  { name: "CCIE Enterprise Infrastructure", code: "Core exam passed, lab in progress", status: "In progress", href: "/projects/ccie-journey" },
+  { name: "CCNP Enterprise", code: "Cisco Certified Network Professional", status: "Achieved", href: "/projects/ccie-journey" },
+  { name: "Cisco Certified Specialist: Enterprise Core", code: "350-401 ENCOR", status: "Achieved", href: "/projects/ccie-journey" },
+  { name: "Cisco Certified DevNet Specialist", code: "300-435 ENAUTO, Enterprise Automation and Programmability", status: "Achieved", href: "/projects/ccie-journey" },
   { name: "CCNA", code: "Cisco Certified Network Associate", status: "Achieved" },
   { name: "CompTIA Security+ CE", code: "Security", status: "Achieved" },
   { name: "Microsoft Certified: Azure Fundamentals", code: "AZ-900", status: "Achieved" },

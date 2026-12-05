@@ -19,12 +19,12 @@ const projects = [
     status: "Active",
   },
   {
-    title: "CCNP Certification Journey",
-    description: "Earned CCNP Enterprise via ENCOR + DevNet ENAUTO. SD-Access lab builds, routing protocol deep dives, and automation with Python and APIs.",
+    title: "CCIE Enterprise Infrastructure Journey",
+    description: "Core exam passed and one lab attempt behind me. What I am drilling for the next one, how consulting work feeds it, and the certifications that led here.",
     icon: Award,
-    tags: ["OSPF", "IS-IS", "SD-Access", "Ansible", "Python"],
-    href: "/projects/ccnp-journey",
-    status: "Achieved",
+    tags: ["CCIE", "SD-Access", "SD-WAN", "Network Design", "Automation"],
+    href: "/projects/ccie-journey",
+    status: "In Progress",
   },
 ];
 

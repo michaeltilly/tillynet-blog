@@ -1,48 +1,147 @@
 ---
 title: "TillyNet Home Lab"
 status: "Active"
-description: "Enterprise-grade home lab: 16 VLANs, Proxmox cluster, pfSense firewall, Samba AD, Authentik SSO, Traefik reverse proxy, 802.1X EAP-TLS authentication."
-tags: ["Proxmox", "pfSense", "Docker", "Samba AD", "Authentik", "Traefik", "RADIUS", "802.1X"]
+description: "A segmented home network and professional lab designed like a customer environment: routed edge, hardened management plane, automated certificates, internal PKI, and Cisco CML labs for rehearsing WAN migrations."
+tags: ["Network Design", "UniFi", "Proxmox", "Cisco CML", "Catalyst SD-WAN", "Traefik", "PKI", "DNS"]
 github: "https://github.com/michaeltilly"
 startDate: "2025-04-10"
 featured: true
 order: 1
 ---
 
-## Overview
+## What TillyNet is
 
-TillyNet is a self-hosted lab environment that simulates enterprise-grade IT infrastructure. Built on Proxmox virtualization with pfSense firewall enforcement, it features 16 segmented VLANs, centralized identity management via Samba Active Directory, single sign-on through Authentik, reverse proxy with Traefik, and enterprise 802.1X port-based authentication.
+TillyNet is the network I live on and the lab I work in. One set of hardware serves three audiences with very different needs: my own devices, a household of roommates and guests, and a professional network engineering lab.
 
-## Tech Stack
+In 2026 I tore the original build down and redesigned it from a blank page, the same way I would approach a customer environment: write the principles first, produce a high-level design, build in phases with a gate at the end of each, and keep an as-built record. This page is the summary of that design.
 
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| Hypervisor | Proxmox VE | Virtual machine and container management |
-| Firewall | pfSense | VLAN routing, NAT, firewall rules |
-| Identity | Samba AD | Domain controller, LDAP, DNS |
-| SSO | Authentik | Single sign-on, LDAPS integration |
-| Reverse Proxy | Traefik | TLS termination, service routing |
-| DNS | Pi-hole | Ad-blocking, local DNS resolution |
-| Auth | FreeRADIUS | 802.1X EAP-TLS port authentication |
-| IaC | Docker Compose | Service deployment and management |
+I use the lab for two things. It is where I keep my own skills current, and it is where I rehearse designs and migrations end to end before I recommend them to anyone else.
 
-## Build Journey
+## Design principles
 
-This lab was built incrementally over several months. Each step is documented as a detailed blog post:
+Every decision in the build traces back to a short list of rules.
 
-1. **[The Big Bang](/blog/post-1)** — Proxmox + pfSense foundation (April 2025)
-2. **[Network Management Isolation](/blog/post-2)** — Management VLAN separation
-3. **[Remote VLAN Recovery](/blog/post-3)** — Proxmox network repair over VPN
-4. **[Pi-hole DNS](/blog/post-4)** — DNS migration to production VLAN
-5. **[Publishing Pipeline](/blog/post-5)** — Blog automation setup
-6. **[Network Topologies](/blog/post-6)** — Topology experimentation
-7. **[Current TillyNet Version](/blog/post-7)** — Architecture snapshot
-8. **[Wi-Fi Proxmox Node](/blog/post-8)** — Dell XPS laptop as compute node
-9. **[VM Connectivity Fix](/blog/post-9)** — Routed subnet troubleshooting
-10. **[Samba AD](/blog/post-10)** — Domain controller provisioning
-11. **[Authentik SSO](/blog/post-11)** — Docker-based identity provider
-12. **[LDAPS Integration](/blog/post-12)** — Samba AD + Authentik via LDAPS
-13. **[Traefik Reverse Proxy](/blog/post-13)** — TLS termination with internal CA
-14. **[Authentik + Traefik](/blog/post-14)** — Forward auth middleware
-15. **[PKI Chain of Trust](/blog/post-15)** — Root CA + intermediate CA hierarchy
-16. **[802.1X EAP-TLS](/blog/post-16)** — Enterprise port-based authentication
+1. **Route at the edge, switch in the core.** All inter-VLAN routing and policy live on the gateway. The core switch stays Layer 2, so there is exactly one place to reason about policy.
+2. **A management plane that is hardened by construction.** The management VLAN has DHCP disabled, is never carried on a virtual machine trunk, and is reached only through a dedicated ingress that lives inside it.
+3. **Stable core versus lab.** Everything the network depends on runs on a small, low-power appliance that is never experimented on. Lab and application workloads run on separate hosts that are free to break.
+4. **Hierarchical, summarizable addressing.** Function-aligned blocks, with the VLAN ID encoded in the address, so every boundary can be summarized with one route.
+5. **A single source of truth for DNS.** One authoritative server for the internal zone. The gateway forwards that zone to it and resolves everything else itself, so an internal DNS failure never takes internet access down with it.
+6. **Certificates are valid, or deliberately not, and always watched.** Every TLS endpoint gets a trusted certificate from an automated pipeline, or is a documented exception. Every pipeline is monitored on the certificate it actually serves.
+7. **Zero inbound exposure.** No port forwards, no tunnels, no public hostnames. The only internet-facing surface is the gateway's WAN interface.
+8. **Automation with guardrails.** Tooling is scoped, logged, and asks for confirmation before it writes anything.
+
+## Architecture
+
+![TillyNet high-level design: internet, UniFi edge gateway, Layer 2 core switch, four Proxmox hosts grouped by tier, and VLAN segmentation into internal and isolated zones](/images/tillynet-hld.png)
+
+<Callout type="info">
+Addresses, hostnames and port assignments are intentionally left out of this page and the diagram. The design is the point; the specifics stay private.
+</Callout>
+
+### Hardware and tiers
+
+| Tier | Platform | Role |
+|------|----------|------|
+| Edge | UniFi UCG-Max | Routing, zone-based firewall, DHCP, client DNS resolution |
+| Core | UniFi USW Pro Max 16 PoE | Layer 2 core, 2.5 GbE with SFP+ uplinks |
+| Wireless | UniFi U7 Pro XG | Wi-Fi 7, four SSIDs mapped one-to-one to VLANs |
+| Stable core | Protectli VP2420 running Proxmox VE | Authoritative DNS and both ingress controllers. Declared full, on purpose |
+| Lab | Minisforum MS-A2 (16 cores, 92 GB) running Proxmox VE | Cisco Modeling Labs, SD-WAN controllers, internal certificate authority |
+| Lab and controllers | Dell R630 (dual Xeon, 128 GB) running Proxmox VE | Second CML instance for large topologies, security controllers, swap workloads |
+| Applications | Dell XPS 15 running Proxmox VE | Self-hosted media services and operations dashboards |
+
+Each hypervisor follows the same pattern: one physical interface dedicated to management on an access port, and a separate trunk for virtual machine traffic. The management VLAN is excluded from every virtual machine trunk.
+
+### Segmentation
+
+Eight VLANs, grouped into zones on the gateway firewall:
+
+- **Internal zone:** management, trusted devices, servers, and the lab networks.
+- **Isolated zones:** roommates, IoT and guest each sit in their own zone with internet access only and no path to anything internal.
+- **Native VLAN:** an unused blackhole VLAN on every trunk.
+
+The rollout was phased deliberately. Household isolation went in first because it is the larger risk. Fine-grained policy between the internal segments is designed and scheduled, and was held back until lab routing settled so that new plumbing was not being debugged through half-finished policy.
+
+## Platform services
+
+**DNS.** Technitium is authoritative for an internal-only child zone of my public domain, so names are globally unique and there is no split-brain. Clients use the gateway as their resolver; the gateway forwards only the internal zone.
+
+**Two ingress planes.** Two independent Traefik instances share one house pattern but serve different purposes. The service ingress sits in the servers VLAN and uses a wildcard record, so publishing a new service needs no DNS work. The management ingress sits inside the management VLAN, requires an explicit record for every name, and is structurally unreachable from the household zones.
+
+**Three certificate pipelines.**
+
+| Pipeline | Issuer | Used for |
+|----------|--------|----------|
+| Service ingress | Let's Encrypt wildcard via DNS-01 | Everything published to users |
+| Management ingress | Let's Encrypt wildcard via DNS-01 | Hypervisor consoles, out-of-band management |
+| Internal PKI | My own root CA | Network devices and controllers that should never be publicly resolvable |
+
+**Internal PKI.** The lab runs its own certificate authority on EJBCA, with SCEP enrollment for Cisco IOS-XE devices, a published CRL, and an OCSP responder. It issues to SD-WAN edges, ISE and other controllers, and 802.1X supplicants, which lets me practice certificate-based onboarding the way it works in production rather than clicking through self-signed warnings.
+
+## Tooling I built
+
+**traefikctl** is a small operations tool I wrote to publish services behind the ingresses without hand-editing configuration. It has a web interface and a CLI over one codebase, with a test suite of 94 tests.
+
+- Generates ingress configuration from templates, with atomic writes and collision detection.
+- Runs DNS and TCP checks before a change and HTTPS and certificate checks after it.
+- Reads the real DNS zone through the Technitium API, so it knows whether a name is free, shadowed, or disabled before it publishes.
+- Has exactly two operations that can write to DNS. Both are guided, confirmed, restricted by a denylist that protects critical records, and logged.
+- Monitors certificate and renewal health every fifteen minutes (see the outage below for why).
+
+## Lab work
+
+The lab side of TillyNet runs two Cisco Modeling Labs instances, a Catalyst SD-WAN control plane (Manager, Validator and Controller), Cisco ISE and Firewall Management Center, all attached to the home network through a dedicated transit VLAN so lab devices can reach real controllers and the real internet in a controlled way.
+
+### Rehearsing a WAN migration end to end
+
+The largest project so far was a full migration of a multi-site enterprise WAN from a legacy IPsec hub-and-spoke design running EIGRP to Catalyst SD-WAN. The topology had two data centers, a headquarters campus, a dual-transport branch, and a single-router site on LTE only. I wrote the runbook first, then executed it phase by phase and recorded what actually happened.
+
+The approach was a route-redistribution stitch at each data center, with the overlay path pre-installed behind the legacy path so that cutting a site over was a best-path change, not a convergence event.
+
+| Cutover | Measured impact |
+|---------|-----------------|
+| Branch gateway move, one subnet | About 3 seconds, bounded by configuration push time |
+| Single prefix withdrawal | About 300 ms, two packets |
+| Whole headquarters WAN, all prefixes and the default route | Two packets |
+| Rollback | Zero packets |
+
+What I took from it:
+
+- **Rollback is faster than the forward move,** because restoring the legacy advertisement wins best-path immediately. That is a useful thing to be able to tell a change board.
+- **A stub campus core changes the rules.** At an EIGRP stub site the overlay default route won on metric the moment the stitch came up, before any planned cutover. The fix was a deliberate filter, removed as step one of the cutover.
+- **A shared NAT can hide a design flaw.** Every site appeared behind one public address, which was harmless until the first single-transport site had no other path. A pre-cutover gate caught it; the fix was to readdress the simulated internet and make NAT destination-aware.
+- **A route-table parity check belongs at every site, inside the rollback window.** Comparing the route tables before and after the project accounted for every prefix, and it caught one missed loopback that every health check had reported as fine.
+
+## Operating it: a certificate outage
+
+In November 2026 the wildcard certificates on both ingresses expired and internal HTTPS names started failing. Renewal had been failing silently for weeks.
+
+**Cause.** I had enabled a DNS-based content filter on the gateway. It works by capturing port 53, and it was applied to the infrastructure VLANs as well as the user VLANs. The ingresses believed they were querying public resolvers during the ACME DNS-01 challenge, but were receiving the internal view of the zone, so every renewal was abandoned before it started. Let's Encrypt no longer sends expiry emails, so nothing warned me.
+
+**What changed.**
+
+- Infrastructure VLANs are never a source for any DNS redirect or filtering feature. That rule is now written into the firewall design.
+- The certificate principle changed from "automated" to "automated and watched".
+- traefikctl gained a monitor that checks the certificate actually being served, its issuer, whether renewal is overdue, and a canary query to an unroutable test address that must time out. If the canary gets an answer, something is intercepting DNS.
+- The incident was written up with a timeline, a runbook for manual recovery, and the corresponding changes to the design document.
+
+The lesson generalizes well beyond a home lab: the resolver you configured is not necessarily the resolver you reached, and an automated pipeline you do not monitor is a deferred outage.
+
+## Roadmap
+
+- Lock down the internal zone to the default-deny matrix that is already designed.
+- Single sign-on with forward authentication across both ingresses.
+- A secondary DNS server with zone transfer.
+- 10 GbE uplinks to the two larger hosts.
+- A push notification channel for the certificate monitor.
+- Remote access over WireGuard.
+
+## Previous generation
+
+TillyNet started in 2025 as a pfSense, Samba Active Directory and FreeRADIUS build. That environment has been retired, but the posts documenting it are still here:
+
+- [Current Running Version of TillyNet](/blog/post-7), the architecture snapshot of the original build
+- [The Big Bang](/blog/post-1), where it started
+- [Samba Active Directory](/blog/post-10) and [Authentik single sign-on](/blog/post-11)
+- [Traefik with an internal CA](/blog/post-13) and [building a PKI chain of trust](/blog/post-15)
+- [802.1X EAP-TLS authentication](/blog/post-16)

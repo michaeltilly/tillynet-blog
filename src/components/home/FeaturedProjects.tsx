@@ -4,9 +4,9 @@ import { Server, Cloud, Award } from "lucide-react";
 const projects = [
   {
     title: "TillyNet Home Lab",
-    description: "Enterprise-grade home lab: 16 VLANs, Proxmox cluster, pfSense firewall, Samba AD, Authentik SSO, Traefik reverse proxy, 802.1X authentication.",
+    description: "A segmented home network and professional lab designed like a customer environment: routed edge, hardened management plane, automated certificates, internal PKI, and Cisco CML labs for rehearsing WAN migrations.",
     icon: Server,
-    tags: ["Proxmox", "pfSense", "Docker", "Samba AD", "RADIUS"],
+    tags: ["Network Design", "Proxmox", "Cisco CML", "SD-WAN", "PKI"],
     href: "/projects/tillynet-homelab",
     status: "Active",
   },

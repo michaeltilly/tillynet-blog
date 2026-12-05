@@ -42,7 +42,7 @@ const timeline = [
     year: "2025",
     events: [
       "Earned CCNP Enterprise certification (ENCOR + DevNet ENAUTO)",
-      "Built TillyNet home lab — 16 VLANs, Proxmox, pfSense, Samba AD, 802.1X EAP-TLS",
+      "Built the first TillyNet home lab, since redesigned from the ground up on UniFi, Proxmox and Cisco CML",
       "Deployed hybrid cloud infrastructure with AWS Site-to-Site VPN via Terraform",
       "Published 20+ technical blog posts documenting enterprise infrastructure builds",
     ],
